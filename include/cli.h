@@ -10,5 +10,7 @@ typedef struct {
 
 void parse_args(int argc, char* argv[], CmdArgs* args,
                 SharedCompilerState* state);
-void set_output_file(CmdArgs* args, const char* value, SharedCompilerState* state);
-void set_input_file(CmdArgs* args, const char* value, SharedCompilerState* state);
+
+// Both setters take ownership of value.
+void set_output_file(CmdArgs* args, ds_string value);
+void set_input_file(CmdArgs* args, ds_string value);

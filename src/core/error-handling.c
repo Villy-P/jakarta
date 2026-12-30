@@ -15,19 +15,19 @@ static CompileError* alloc_error(ErrorKind kind, Severity severity, Token* token
     return err;
 }
 
-CompileError* error_invalid_file_location(const char* arg_name) {
+CompileError* error_invalid_file_location(const ds_string* arg_name) {
     CompileError* err = alloc_error(ERR_INVALID_FILE_LOCATION, SEVERITY_INTERNAL, nullptr);
     err->data.invalid_file_location.arg_name = arg_name;
     return err;
 }
 
-CompileError* error_invalid_file_name(const char* file_name) {
+CompileError* error_invalid_file_name(const ds_string* file_name) {
     CompileError* err = alloc_error(ERR_INVALID_FILE_NAME, SEVERITY_INTERNAL, nullptr);
     err->data.invalid_file_name.file_name = file_name;
     return err;
 }
 
-CompileError* error_unexpected_cli_argument(const char* arg_name) {
+CompileError* error_unexpected_cli_argument(const ds_string* arg_name) {
     CompileError* err = alloc_error(ERR_UNEXPECTED_CLI_ARGUMENT, SEVERITY_ERROR, nullptr);
     err->data.unexpected_cli_argument.arg_name = arg_name;
     return err;
@@ -53,18 +53,18 @@ void print_compile_error(const CompileError* error) {
 
     switch (error->kind) {
         case ERR_INVALID_FILE_LOCATION:
-            printf("No file argument found for %s.\n", error->data.invalid_file_location.arg_name);
+            printf("No file argument found for %s.\n", error->data.invalid_file_location.arg_name->data);
             printf("Enter a file name or location after %s in your compiler args.\n",
-                   error->data.invalid_file_location.arg_name);
+                   error->data.invalid_file_location.arg_name->data);
             break;
 
         case ERR_INVALID_FILE_NAME:
-            printf("File %s does not exist.\n", error->data.invalid_file_name.file_name);
+            printf("File %s does not exist.\n", error->data.invalid_file_name.file_name->data);
             printf("Enter a correct file name after -f.\n");
             break;
 
         case ERR_UNEXPECTED_CLI_ARGUMENT:
-            printf("Unexpected argument %s.\n", error->data.unexpected_cli_argument.arg_name);
+            printf("Unexpected argument %s.\n", error->data.unexpected_cli_argument.arg_name->data);
             break;
     }
 

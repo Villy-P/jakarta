@@ -1,5 +1,7 @@
 #pragma once
 
+#include "ds_string.h"
+
 #include "ds/containers.h"
 #include "lexer.h"
 #include <stddef.h>
@@ -21,24 +23,25 @@ typedef struct CompilerErrorDef {
     Severity severity;
     Token* token;   
 
+    // Diagnostic strings are borrowed until the errors are printed.
     union {
         struct {
-            const char* arg_name;
+            const ds_string* arg_name;
         } invalid_file_location;
 
         struct {
-            const char* file_name;
+            const ds_string* file_name;
         } invalid_file_name;
 
         struct {
-            const char* arg_name;
+            const ds_string* arg_name;
         } unexpected_cli_argument;
     } data;
 } CompileError;
 
-CompileError* error_invalid_file_location(const char* arg_name);
-CompileError* error_invalid_file_name(const char* file_name);
-CompileError* error_unexpected_cli_argument(const char* arg_name);
+CompileError* error_invalid_file_location(const ds_string* arg_name);
+CompileError* error_invalid_file_name(const ds_string* file_name);
+CompileError* error_unexpected_cli_argument(const ds_string* arg_name);
 
 void print_compile_error(const CompileError* error);
 void print_all_errors(ds_compile_error_ptr_array* arr);
